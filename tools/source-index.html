@@ -26,6 +26,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 .C{--c:var(--conf)}.I{--c:var(--inv)}.P{--c:var(--muted)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>try{var t=localStorage.getItem("ht-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(_){}</script>
 </head>
 <body>
 
@@ -37,6 +38,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 .logo{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:19px;letter-spacing:-.035em;text-decoration:none}
 .logo svg{width:26px;height:26px;display:block}
 .logo span span{color:var(--h-muted);font-weight:500}
+.tm{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;cursor:pointer;margin-left:4px;flex:none}
 .nav nav{display:flex;gap:6px;align-items:center}
 .nav nav a{font-size:14px;font-weight:500;text-decoration:none;color:var(--h-muted);padding:8px 10px;border-radius:8px}
 .nav nav a:hover{color:var(--h-ink)}
@@ -62,7 +64,7 @@ h1 em{font-style:normal;color:var(--h-muted)}
 <header class="hero" id="top"><div class="wrap">
 <div class="nav">
 <a class="logo" href="#top" aria-label="HackTrack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H8a5 5 0 0 0-5 5v8a5 5 0 0 0 5 5h8a5 5 0 0 0 5-5v-5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="19" cy="5" r="2.7" fill="#ff4a3d"/></svg><span>Hack<span>Track</span></span></a>
-<nav><a href="#check">Am I affected?</a><a href="#incidents">Incidents</a><a href="#help">What to do</a><a href="https://haveibeenpwned.com/">Check your data</a><a class="btn" href="feed.xml">Get alerts</a></nav>
+<nav><a href="#check">Am I affected?</a><a href="#incidents">Incidents</a><a href="#help">What to do</a><a href="https://haveibeenpwned.com/">Check your data</a><a class="btn" href="feed.xml">Get alerts</a><button type="button" class="tm" id="tm" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button></nav>
 </div>
 <p class="status"><span class="eyebrow">Checked hourly · updated 10 Dec 2026, 9:10pm AEST</span></p>
 <h1>Every Australian hack, <em>tracked.</em></h1>
@@ -81,7 +83,7 @@ h1 em{font-style:normal;color:var(--h-muted)}
 .chk{padding:34px 0 30px}
 .chk h2{font-size:clamp(28px,7vw,40px);font-weight:600;letter-spacing:-.045em;line-height:1;margin:0 0 10px}
 .chk>.wrap>p{margin:0 0 18px;color:var(--muted);max-width:52ch}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
 .cb{font:500 14px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:40px;cursor:pointer}
 .cb[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .cb.more{border-style:dashed;color:var(--muted)}
@@ -402,6 +404,7 @@ $("brands").addEventListener("click",function(ev){var b=ev.target.closest("butto
  chk()});
 chk();
 
+(function(){var b=document.getElementById("tm");if(!b)return;b.addEventListener("click",function(){var r=document.documentElement,c=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),n=c==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("ht-theme",n)}catch(_){}})})();
 </script>
 </body>
 </html>

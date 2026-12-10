@@ -98,6 +98,7 @@ dd{overflow-wrap:anywhere}
 .log{margin:26px 0 0}.log b{display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:10px}.log ol{list-style:none;margin:0;padding:0 0 0 16px;border-left:1px solid var(--line)}.log li{position:relative;padding:0 0 12px}.log li:last-child{padding-bottom:0}.log li::before{content:'';position:absolute;left:-20px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--ink)}.log li span{display:block;font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:26px 0 0}.share b{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:4px}.share a,.share button{font:500 14px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;cursor:pointer}
 .prose h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:30px 0 8px}.prose p,.prose li{max-width:64ch;color:var(--muted)}.prose b{color:var(--ink);font-weight:600}.prose ul{padding-left:20px}
+.top nav{display:flex;align-items:center;gap:8px}.tm{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;cursor:pointer;flex:none}
 .back{display:inline-block;margin:30px 0 0;text-decoration:none;font-weight:500;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px}
 footer{display:flex;justify-content:space-between;padding:34px 0 50px;font:400 12px var(--mono);color:var(--muted)}
 '''
@@ -178,9 +179,10 @@ for r in data['rows']:
 %s
 <style>
 %s%s</style>
+<script>try{var t=localStorage.getItem("ht-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(_){}</script>
 </head>
 <body>
-<div class="top"><div class="wrap"><a class="logo" href="/" aria-label="HackTrack home">%s<span>Hack<span>Track</span></span></a><nav><a href="/">All incidents</a></nav></div></div>
+<div class="top"><div class="wrap"><a class="logo" href="/" aria-label="HackTrack home">%s<span>Hack<span>Track</span></span></a><nav><a href="/">All incidents</a><button type="button" class="tm" id="tm" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button></nav></div></div>
 <div class="wrap"><article>
 <p class="eb">%s · %s%s</p>
 <h1>%s</h1>
@@ -198,6 +200,7 @@ for r in data['rows']:
 <script>var c=document.getElementById("cp");if(c)c.addEventListener("click",function(){try{navigator.clipboard.writeText(location.href).then(function(){c.textContent="Copied"})}catch(_){c.textContent=location.href}});</script>
 <footer><span>HackTrack</span><span><a href="/how-we-verify/">How we verify</a> · <a href="https://cisoadvisory.com.au/">CISO Advisory</a></span></footer>
 </div>
+<script>(function(){var b=document.getElementById("tm");if(!b)return;b.addEventListener("click",function(){var r=document.documentElement,c=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),n=c==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("ht-theme",n)}catch(_){}})})();</script>
 </body>
 </html>
 '''%(headtags(title,pdesc,url,pld,ogimg),icon,fonts,basecss,PCSS,logo,when,H.escape(x[3]),' · via a supplier' if x[8] else '',H.escape(h1),x[2],L[x[2]],H.escape(x[4]),('<p class="grp">%s</p>'%H.escape(r['gl'])) if r['gl'] else '',rows,ulog,tips,links,share,s[1],H.escape(s[0]),H.escape(x[10]),now[:10])
@@ -216,9 +219,10 @@ hv='''<!DOCTYPE html>
 %s
 <style>
 %s%s</style>
+<script>try{var t=localStorage.getItem("ht-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(_){}</script>
 </head>
 <body>
-<div class="top"><div class="wrap"><a class="logo" href="/" aria-label="HackTrack home">%s<span>Hack<span>Track</span></span></a><nav><a href="/">All incidents</a></nav></div></div>
+<div class="top"><div class="wrap"><a class="logo" href="/" aria-label="HackTrack home">%s<span>Hack<span>Track</span></span></a><nav><a href="/">All incidents</a><button type="button" class="tm" id="tm" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button></nav></div></div>
 <div class="wrap"><article class="prose">
 <p class="eb">About</p>
 <h1>How we verify</h1>
@@ -245,6 +249,7 @@ hv='''<!DOCTYPE html>
 </article>
 <footer><span>HackTrack</span><a href="https://cisoadvisory.com.au/">CISO Advisory</a></footer>
 </div>
+<script>(function(){var b=document.getElementById("tm");if(!b)return;b.addEventListener("click",function(){var r=document.documentElement,c=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),n=c==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("ht-theme",n)}catch(_){}})})();</script>
 </body>
 </html>
 '''%(headtags(hv_title,hv_desc,hv_url,{"@context":"https://schema.org","@type":"AboutPage","url":hv_url,"name":"How HackTrack verifies incidents","isPartOf":{"@id":BASE+"#site"}}),icon,fonts,basecss,PCSS,logo)
