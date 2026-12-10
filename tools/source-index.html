@@ -62,7 +62,7 @@ h1 em{font-style:normal;color:var(--h-muted)}
 <header class="hero" id="top"><div class="wrap">
 <div class="nav">
 <a class="logo" href="#top" aria-label="HackTrack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H8a5 5 0 0 0-5 5v8a5 5 0 0 0 5 5h8a5 5 0 0 0 5-5v-5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="19" cy="5" r="2.7" fill="#ff4a3d"/></svg><span>Hack<span>Track</span></span></a>
-<nav><a href="#incidents">Incidents</a><a href="#help">What to do</a><a href="https://haveibeenpwned.com/">Check your data</a><a class="btn" href="feed.xml">Get alerts</a></nav>
+<nav><a href="#check">Am I affected?</a><a href="#incidents">Incidents</a><a href="#help">What to do</a><a href="https://haveibeenpwned.com/">Check your data</a><a class="btn" href="feed.xml">Get alerts</a></nav>
 </div>
 <p class="status"><span class="eyebrow">Checked hourly · updated 10 Dec 2026, 9:10pm AEST</span></p>
 <h1>Every Australian hack, <em>tracked.</em></h1>
@@ -76,6 +76,32 @@ h1 em{font-style:normal;color:var(--h-muted)}
 <a class="latest" id="latest" href="#incidents"></a>
 <div class="hero-end"></div>
 </div></header>
+
+<style>
+.chk{padding:34px 0 30px}
+.chk h2{font-size:clamp(28px,7vw,40px);font-weight:600;letter-spacing:-.045em;line-height:1;margin:0 0 10px}
+.chk>.wrap>p{margin:0 0 18px;color:var(--muted);max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.cb{font:500 14px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:40px;cursor:pointer}
+.cb[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cb.more{border-style:dashed;color:var(--muted)}
+#chkout{margin-top:18px}
+.mine{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px}
+.mine b{display:block;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.mine small{display:block;font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:4px 0 10px}
+.mine p{margin:0 0 6px;font-size:15px}.mine p span{color:var(--muted)}
+.plan{background:var(--soft);border-radius:16px;padding:18px 20px;margin-top:14px}
+.plan b{display:block;font-size:18px;font-weight:600;letter-spacing:-.02em;margin-bottom:10px}
+.plan ol{margin:0;padding-left:20px}.plan li{margin-bottom:8px;font-size:15px}
+.plan p{margin:12px 0 0;font-size:13px;color:var(--muted)}
+.none{color:var(--muted);font-size:15px;margin:0}
+</style>
+<section class="chk" id="check"><div class="wrap">
+<h2>Am I affected?</h2>
+<p>Tap the companies you've used. You'll get what was taken from each and a to-do list. Your choices stay on this device.</p>
+<div class="chips" id="brands"></div>
+<div id="chkout" aria-live="polite"></div>
+</div></section>
 
 <style>
 .ctl{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
@@ -133,6 +159,7 @@ h1 em{font-style:normal;color:var(--h-muted)}
 
 <style>
 .help{margin:52px 0 0}.help h2{font-size:clamp(26px,6vw,34px);font-weight:600;letter-spacing:-.04em;line-height:1.05;margin:0 0 18px}.help ol{list-style:none;counter-reset:s;margin:0;padding:0;border-top:1px solid var(--ink)}.help li{counter-increment:s;position:relative;padding:16px 0 16px 44px;border-bottom:1px solid var(--line);color:var(--muted);max-width:none}.help li::before{content:counter(s);position:absolute;left:0;top:16px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font:500 13px/28px var(--mono);text-align:center}.help li b{display:block;color:var(--ink);font-weight:600;letter-spacing:-.01em}
+.log{margin:0 0 14px}.log b{display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}.log ol{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--line)}.log li{position:relative;padding:0 0 10px;font-size:15px}.log li:last-child{padding-bottom:0}.log li::before{content:"";position:absolute;left:-18px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--ink)}.log li span{display:block;font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .todo{margin:0 0 14px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}.todo b{display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}.todo ul{margin:0;padding-left:18px;font-size:15px}.todo li{margin-bottom:6px}.todo li:last-child{margin:0}
 .big{list-style:none;margin:0 0 12px;padding:0}.big li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);margin:0!important;max-width:none!important}.big b{color:var(--ink);font-weight:500}.big span{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
 .cta{margin:32px 0 0;padding:26px 22px;border-radius:20px;background:var(--h-bg);color:var(--h-ink);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
@@ -167,6 +194,7 @@ footer .logo span span{color:var(--muted)}
 </section>
 <section class="cta check"><div><b>Was your data stolen?</b><span>Have I Been Pwned is a free service that tells you whether your email or phone number appears in a known breach. Recent hacks only show up there once the stolen data has surfaced, so a clear result today is not a guarantee.</span></div><a href="https://haveibeenpwned.com/">Check on Have I Been Pwned</a></section>
 <section class="cta"><div><b>Know when the next one lands.</b><span>Subscribe to the feed and get every new incident as it's added.</span></div><a href="feed.xml">Get alerts by RSS</a></section>
+<section class="cta biz"><div><b>Run a business?</b><span>Every entry on this page was somebody's ordinary week until it wasn't. CISO Advisory helps Australian organisations get ahead of it.</span></div><a href="https://cisoadvisory.com.au/">Talk to CISO Advisory</a></section>
 <section class="more" id="more">
 <details><summary>Biggest breaches by size<span class="ch"></span></summary><div class="in"><ol class="big" id="biggest"></ol><p id="bignote"></p></div></details>
 <details><summary>Software being exploited this week<span class="ch"></span></summary><div class="in">
@@ -183,7 +211,7 @@ footer .logo span span{color:var(--muted)}
 <p>Compiled from <a href="https://ironsights.com.au/australian-data-breach-tracker/2026">Iron Sights' Australian data breach tracker</a>, <a href="https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302">ABC News</a>, <a href="https://www.nacionale.com/en/articles/which-australian-companies-have-been-hacked-list-bunnings-woolworths-australia-post">Nacionale</a>, <a href="https://playciso.com/blog/australian-data-breaches-2026-whats-confirmed">PlayCISO</a>, <a href="https://www.smartcompany.com.au/information-technology/biggest-australian-business-data-breaches-of-2026/">SmartCompany</a> and <a href="https://www.cyberdaily.au/security/14540-exclusive-woolworths-customer-data-already-for-sale-on-a-russian-hacking-forum-10m-aussies-allegedly-impacted">Cyber Daily</a>, <a href="https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109">The Nightly</a> and <a href="https://ia.acs.org.au/article/2026/australians-caught-up-in-doordash-data-breach.html">ACS Information Age</a>. Each entry links the page its details came from and names the outlets that page cites. The list is re-checked every hour and shows only what has been published, so an incident appears after it is reported, not when it happens.</p>
 </div></details>
 </section>
-<footer><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H8a5 5 0 0 0-5 5v8a5 5 0 0 0 5 5h8a5 5 0 0 0 5-5v-5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="19" cy="5" r="2.7" fill="#ff4a3d"/></svg><span>Hack<span>Track</span></span></span><a href="https://cisoadvisory.com.au/">CISO Advisory</a></footer>
+<footer><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H8a5 5 0 0 0-5 5v8a5 5 0 0 0 5 5h8a5 5 0 0 0 5-5v-5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="19" cy="5" r="2.7" fill="#ff4a3d"/></svg><span>Hack<span>Track</span></span></span><span><a href="/how-we-verify/">How we verify</a> · <a href="https://cisoadvisory.com.au/">CISO Advisory</a></span></footer>
 </div>
 
 <script>
@@ -269,7 +297,7 @@ function gnote(g,x,q){if(!g||!q||(x[1]+" "+g.hit.join(" ")).toLowerCase().indexO
 var N={"Woolworths Group (Everyday Rewards)":14000000,"Australia Post":5335000,"Flight Centre Travel Group":500000,"Bunnings (Wesfarmers)":70000,"Boost Juice (Retail Zoo)":15000,"Crown Resorts":10000};
 // What was taken (t) and what the organisation says was not taken (n), from published statements only. Keyed by organisation name in D.
 var T={
-"DoorDash (Australian customers)":{t:["Names","Email addresses","Phone numbers","Delivery addresses"],n:[]},
+"DoorDash (Australian customers)":{t:["Names","Email addresses","Phone numbers","Delivery addresses"],n:["Payment card details","Full bank account details","Passwords"]},
 "Snowys Camping Goods":{t:["Names","Email addresses","Phone numbers","Account passwords"],n:["Payment card details (no sign they were involved)"]},
 "Megaport (Latitude.sh)":{t:["Limited customer information"],n:[]},
 "Kinatico (Cited platform)":{t:["Names","Gender","Date and place of birth","Home addresses","Passport or driver licence numbers","Employer details"],n:[]},
@@ -301,19 +329,32 @@ var T={
 "McPherson's (Manicare, Swisspers, Dr LeWinn's)":{t:[],n:["No data theft reported"]}
 };
 // Official notices from the organisations themselves, keyed by organisation name in D: [label, URL]. Only URLs that were actually fetched.
-var O={"Woolworths Group (Everyday Rewards)":["Woolworths Group's cyber incident page","https://woolworthsgroup.com.au/au/en/cyber-incident.html"],"Bunnings (Wesfarmers)":["Wesfarmers' ASX announcements","https://www.wesfarmers.com.au/investor-centre/company-performance-news/asx-announcements"]};
+var O={"DoorDash (Australian customers)":["DoorDash's notice for Australian customers","https://help.doordash.com/en-au/consumers/article/november-2026-security-incident"],"Flight Centre Travel Group":["Flight Centre's ASX statement","https://announcements.asx.com.au/asxpdf/20261126/pdf/07731r59zrz6zd.pdf"],"Woolworths Group (Everyday Rewards)":["Woolworths Group's cyber incident page","https://woolworthsgroup.com.au/au/en/cyber-incident.html"],"Bunnings (Wesfarmers)":["Wesfarmers' ASX announcements","https://www.wesfarmers.com.au/investor-centre/company-performance-news/asx-announcements"]};
 function off(x){var o=O[x[1]];return o?'<p class="hibp">Official updates: <a href="'+o[1]+'">'+e(o[0])+"</a></p>":""}
 function pg(x){return typeof P2!=="undefined"&&P2[x[1]]?'<p class="hibp"><a href="/'+P2[x[1]]+'/">Full page for this incident</a></p>':""}
 function ts(x){var k=T[x[1]];return k?k.t.join(" "):""}
 function tk(x){var k=T[x[1]];if(!k)return"";return(k.t.length?"<dt>Taken</dt><dd>"+e(k.t.join(", "))+"</dd>":"")+(k.n.length?"<dt>Not taken</dt><dd>"+e(k.n.join(", "))+"</dd>":"")}
-function tips(x){var k=T[x[1]];if(!k||!k.t.length)return"";var s=k.t.join(" ").toLowerCase(),o=[];
+function tl(x){var k=T[x[1]];if(!k||!k.t.length)return[];var s=k.t.join(" ").toLowerCase(),o=[];
  if(/email|phone|contact|names/.test(s))o.push("Expect scam emails, texts and calls pretending to be this company. Don't click links. Go to the official site or app yourself.");
  if(/card|bank/.test(s))o.push("Call your bank on the number on your card and watch your statements.");
  if(/passport|medicare|identity|licen/.test(s))o.push("Call IDCARE on 1800 595 160 (free) about protecting or replacing the document.");
  if(/password|login/.test(s))o.push("Change your password for this account now, and anywhere else you used the same one.");
  if(/tax file/.test(s))o.push("Tell the ATO your tax file number may be exposed, and watch your myGov account.");
  if(/health|patient|clinical/.test(s))o.push("Be wary of anyone who contacts you about your treatment or records.");
- return o.length?'<div class="todo"><b>If this is you</b><ul><li>'+o.join("</li><li>")+"</li></ul></div>":""}
+ return o}
+function tips(x){var o=tl(x);return o.length?'<div class="todo"><b>If this is you</b><ul><li>'+o.join("</li><li>")+"</li></ul></div>":""}
+// Update log, keyed by organisation name in D: [[date label, what changed], ...] oldest first. Only dated facts from published sources.
+var U={
+"Woolworths Group (Everyday Rewards)":[["4 Dec","Woolworths tells the ASX that criminals accessed its customer database."],["7 Dec","A seller advertises the data on a crime forum. Woolworths says a sample has been published but not verified."],["8 Dec","A second incident. Online shopping and Everyday Rewards are shut down."],["10 Dec","Online platforms are still offline, with no date for their return."]],
+"Australia Post":[["4 Dec","Australia Post identifies the unauthorised access."],["8 Dec","It announces the breach: about 5 million customers and 335,000 current and former staff."]],
+"Monash IVF Group":[["1 to 2 Dec","Unauthorised access is identified."],["3 Dec","Trading in its shares is halted."],["4 Dec","Monash IVF confirms patient data was copied."],["10 Dec","A group threatens to publish patient data unless it is paid by 13 Dec."]],
+"Bunnings (Wesfarmers)":[["10 Dec","Wesfarmers tells the ASX that about 70,000 Bunnings customer and supplier records were accessed."]],
+"Megaport (Latitude.sh)":[["8 Dec","Megaport discloses a security incident at Latitude.sh and halts trading."],["9 Dec","It reports five servers compromised and limited customer information accessed."]],
+"4WD Supacentre":[["7 Dec","The company becomes aware of the hack."],["9 Dec","It shuts its online store and tells customers."],["10 Dec","The site returns on a new platform."]],
+"Peninsula Energy":[["20 Nov","The attack hits the operating systems at the Lance mine."],["23 Nov","Trading in its shares is halted."],["25 Nov","Peninsula tells the ASX that operations at Lance are suspended."]],
+"DoorDash (Australian customers)":[["22 Oct to 25 Nov","Attackers access DoorDash systems."],["4 Dec","DoorDash notifies customers, including in Australia."]]
+};
+function ulog(x){var u=U[x[1]];return u&&u.length?'<div class="log"><b>Updates</b><ol>'+u.map(function(i){return"<li><span>"+e(i[0])+"</span>"+e(i[1])+"</li>"}).join("")+"</ol></div>":""}
 function big(v){return v>=1e6?(Math.floor(v/1e5)/10)+"M":v>=1e3?Math.round(v/1e3)+"K":String(v)}
 function gs(x){var g=G[x[1]];return g?[g.p].concat(g.hit,g.ok).join(" "):""}
 var L={C:"Confirmed",I:"Investigating",P:"Precaution"},M=["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -327,7 +368,7 @@ function draw(){
  var out="",cur="";
  r.forEach(function(x){var p=x[0].split("-"),s=S[x[9]],g=G[x[1]],gl=gline(g),gn=gnote(g,x,q);
   if(p[1]!==cur){cur=p[1];out+='<h2 class="mh"><span>'+M[p[1]-1]+" "+p[0]+"</span><span>"+r.filter(function(y){return y[0].substr(5,2)===p[1]}).length+"</span></h2>"}
-  out+='<details class="it"><summary><span class="o">'+e(x[1])+"<small>"+dm(x[0])+" · "+e(x[3])+(x[8]?" · via supplier":"")+'</small></span><span class="st '+x[2]+'">'+L[x[2]]+'</span><span class="ch"></span>'+(gn?'<em class="grp warn">'+gn+"</em>":"")+(gl?'<em class="grp">'+e(gl)+"</em>":"")+'</summary><div class="body"><p>'+e(x[4])+"</p><dl>"+(x[2]==="P"?"":"<dt>By whom</dt><dd>"+e(x[5]||"Not identified")+"</dd>")+"<dt>Affected</dt><dd>"+e(x[7]||"Not disclosed")+"</dd>"+tk(x)+(g&&g.p?"<dt>Owned by</dt><dd>"+e(g.p)+"</dd>":"")+(g&&g.hit.length?"<dt>Hit</dt><dd>"+e(al(g.hit))+"</dd>":"")+(g&&g.ok.length?"<dt>Not hit</dt><dd>"+e(al(g.ok))+". Same owner, but no hack reported.</dd>":"")+(x[6]?"<dt>Site tech</dt><dd>"+e(x[6])+"</dd>":"")+(x[11]?"<dt>Timing</dt><dd>"+e(x[11])+"</dd>":"")+'</dl>'+tips(x)+'<p class="src">Source: <a href="'+s[1]+'">'+s[0]+"</a>, citing "+e(x[10])+"</p>"+off(x)+pg(x)+(x[2]==="P"?"":'<p class="hibp">Worried your details were taken? <a href="https://haveibeenpwned.com/">Check your email on Have I Been Pwned</a></p>')+"</div></details>"});
+  out+='<details class="it"><summary><span class="o">'+e(x[1])+"<small>"+dm(x[0])+" · "+e(x[3])+(x[8]?" · via supplier":"")+'</small></span><span class="st '+x[2]+'">'+L[x[2]]+'</span><span class="ch"></span>'+(gn?'<em class="grp warn">'+gn+"</em>":"")+(gl?'<em class="grp">'+e(gl)+"</em>":"")+'</summary><div class="body"><p>'+e(x[4])+"</p><dl>"+(x[2]==="P"?"":"<dt>By whom</dt><dd>"+e(x[5]||"Not identified")+"</dd>")+"<dt>Affected</dt><dd>"+e(x[7]||"Not disclosed")+"</dd>"+tk(x)+(g&&g.p?"<dt>Owned by</dt><dd>"+e(g.p)+"</dd>":"")+(g&&g.hit.length?"<dt>Hit</dt><dd>"+e(al(g.hit))+"</dd>":"")+(g&&g.ok.length?"<dt>Not hit</dt><dd>"+e(al(g.ok))+". Same owner, but no hack reported.</dd>":"")+(x[6]?"<dt>Site tech</dt><dd>"+e(x[6])+"</dd>":"")+(x[11]?"<dt>Timing</dt><dd>"+e(x[11])+"</dd>":"")+'</dl>'+ulog(x)+tips(x)+'<p class="src">Source: <a href="'+s[1]+'">'+s[0]+"</a>, citing "+e(x[10])+"</p>"+off(x)+pg(x)+(x[2]==="P"?"":'<p class="hibp">Worried your details were taken? <a href="https://haveibeenpwned.com/">Check your email on Have I Been Pwned</a></p>')+"</div></details>"});
  $("list").innerHTML=out||'<p class="empty">Nothing matches. Clear a filter or change the search.</p>';
 }
 function n(fn){return D.filter(fn).length}
@@ -345,6 +386,22 @@ $("strip").addEventListener("click",function(ev){var b=ev.target.closest("button
  draw()});
 $("q").addEventListener("input",draw);
 draw();
+// "Am I affected?" checker: one chip per brand from confirmed incidents where data was taken.
+var B=[];D.forEach(function(x){var k=T[x[1]];if(x[2]!=="C"||!k||!k.t.length)return;var g=G[x[1]],names=g&&g.hit.length?g.hit.filter(function(n){return!/^some /.test(n)}):[x[1].split(" (")[0]];names.forEach(function(nm){if(!B.some(function(b){return b.n===nm}))B.push({n:nm,x:x})})});
+B.sort(function(a,b){return(N[b.x[1]]||0)-(N[a.x[1]]||0)});
+var sel=[],showAll=false;try{sel=JSON.parse(localStorage.getItem("ht-brands")||"[]").filter(function(n){return B.some(function(b){return b.n===n})})}catch(_){}
+function chk(){
+ var lim=showAll?B.length:14;
+ $("brands").innerHTML=B.slice(0,lim).map(function(b){return'<button class="cb" data-n="'+e(b.n)+'" aria-pressed="'+(sel.indexOf(b.n)>-1)+'">'+e(b.n)+"</button>"}).join("")+(B.length>lim?'<button class="cb more" data-more="1">+'+(B.length-lim)+" more</button>":"");
+ var mine=B.filter(function(b){return sel.indexOf(b.n)>-1}),todo=[];
+ mine.forEach(function(b){tl(b.x).forEach(function(t){t=t.replace("this company","these companies");if(todo.indexOf(t)<0)todo.push(t)})});
+ $("chkout").innerHTML=mine.length?mine.map(function(b){var k=T[b.x[1]];return'<div class="mine"><b>'+e(b.n)+"</b><small>"+dm(b.x[0])+" · "+e(b.x[1])+"</small><p><span>Taken:</span> "+e(k.t.join(", "))+"</p>"+(k.n.length?"<p><span>Not taken:</span> "+e(k.n.join(", "))+"</p>":"")+"</div>"}).join("")+'<div class="plan"><b>Your to-do list</b><ol><li>'+todo.concat(["Check your email on Have I Been Pwned (link further down this page)."]).join("</li><li>")+"</li></ol><p>Being a customer doesn't mean your details were in the stolen data. The company should contact you if they were.</p></div>":"";
+}
+$("brands").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;
+ if(b.dataset.more){showAll=true}else{var i=sel.indexOf(b.dataset.n);if(i>-1)sel.splice(i,1);else sel.push(b.dataset.n);try{localStorage.setItem("ht-brands",JSON.stringify(sel))}catch(_){}}
+ chk()});
+chk();
+
 </script>
 </body>
 </html>
