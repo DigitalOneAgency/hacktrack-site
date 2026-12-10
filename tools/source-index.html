@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HackTrack</title>
+<meta name="claude:search" content="HackTrack is a searchable index of cyber incidents publicly reported by Australian organisations over the last twelve weeks, re-checked hourly. A black header shows the latest incident and headline counts; below it each row shows the date, organisation and colour-coded status, and opens to show how the attack happened, who is named or claims responsibility, how many people were affected, known website technology and the source. Switch months, filter by status, supplier involvement and named attacker, or subscribe by RSS. Also called a data breach tracker or hack list.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23000'/%3E%3Cpath d='M12.5 6H9.5A3.5 3.5 0 0 0 6 9.500V14.500A3.500 3.500 0 0 0 9.500 18H14.500A3.500 3.500 0 0 0 18 14.500V11.500' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16.700' cy='7.300' r='2' fill='%23ff4a3d'/%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="HackTrack alerts" href="feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: a black header band (logo, headline, four figures, latest incident) over a white working area: sticky controls, then a single-column index of rows that open in place. Black and white throughout; colour only for status and the logo's alert dot. */
+:root{--bg:#ffffff;--ink:#0a0a0a;--muted:#6f6f6f;--line:#e8e8e8;--soft:#f4f4f4;--conf:#e5321f;--inv:#b56a00;
+--h-bg:#000000;--h-ink:#ffffff;--h-muted:#9a9a9a;--h-line:#262626;--h-conf:#ff5a4d;--h-inv:#f2b23e;
+--body:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b0b0b;--ink:#f5f5f5;--muted:#8f8f8f;--line:#222222;--soft:#151515;--conf:#ff5a4d;--inv:#f2b23e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b0b0b;--ink:#f5f5f5;--muted:#8f8f8f;--line:#222222;--soft:#151515;--conf:#ff5a4d;--inv:#f2b23e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.C{--c:var(--conf)}.I{--c:var(--inv)}.P{--c:var(--muted)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:var(--h-bg);color:var(--h-ink);overflow:hidden;--conf:var(--h-conf);--inv:var(--h-inv)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--h-line) 1px,transparent 1px),linear-gradient(90deg,var(--h-line) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(120% 90% at 85% 0%,#000 0%,transparent 62%);mask-image:radial-gradient(120% 90% at 85% 0%,#000 0%,transparent 62%);opacity:.9;pointer-events:none}
+.hero .wrap{position:relative}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:19px;letter-spacing:-.035em;text-decoration:none}
+.logo svg{width:26px;height:26px;display:block}
+.logo span span{color:var(--h-muted);font-weight:500}
+.nav nav{display:flex;gap:6px;align-items:center}
+.nav nav a{font-size:14px;font-weight:500;text-decoration:none;color:var(--h-muted);padding:8px 10px;border-radius:8px}
+.nav nav a:hover{color:var(--h-ink)}
+.nav nav a.btn{color:var(--h-bg);background:var(--h-ink);padding:8px 14px;border-radius:999px}
+@media(max-width:520px){.nav nav a:not(.btn){display:none}}
+.status{display:inline-flex;align-items:center;gap:8px;font:400 12px var(--mono);color:var(--h-muted);margin:38px 0 18px}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:#3ddc84}
+h1{font-size:clamp(42px,11.5vw,84px);line-height:.96;font-weight:600;letter-spacing:-.055em;margin:0 0 20px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--h-muted)}
+.sub{margin:0;font-size:clamp(16px,2.4vw,19px);line-height:1.45;color:var(--h-muted);max-width:46ch}
+.figs{display:grid;grid-template-columns:repeat(2,1fr);margin:40px 0 0;border-top:1px solid var(--h-line)}
+@media(min-width:680px){.figs{grid-template-columns:repeat(4,1fr)}}
+.fig{padding:18px 16px 18px 0;border-bottom:1px solid var(--h-line)}
+.fig b{display:block;font:500 clamp(30px,6vw,40px)/1 var(--body);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.fig span{display:block;margin-top:8px;font:400 11px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--h-muted)}
+.latest{display:block;margin:26px 0 0;padding:18px 20px;border:1px solid var(--h-line);border-radius:16px;background:rgba(255,255,255,.04);text-decoration:none}
+.latest .k{display:flex;justify-content:space-between;gap:10px;font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--h-muted)}
+.latest .k i{font-style:normal;color:var(--c)}
+.latest b{display:block;margin:10px 0 6px;font-size:clamp(20px,4.6vw,26px);font-weight:600;letter-spacing:-.03em;line-height:1.15}
+.latest p{margin:0;font-size:15px;color:var(--h-muted);max-width:60ch}
+.hero-end{height:34px}
+</style>
+<header class="hero" id="top"><div class="wrap">
+<div class="nav">
+<a class="logo" href="#top" aria-label="HackTrack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H8a5 5 0 0 0-5 5v8a5 5 0 0 0 5 5h8a5 5 0 0 0 5-5v-5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="19" cy="5" r="2.7" fill="#ff4a3d"/></svg><span>Hack<span>Track</span></span></a>
+<nav><a href="#incidents">Incidents</a><a href="#help">What to do</a><a href="https://haveibeenpwned.com/">Check your data</a><a class="btn" href="feed.xml">Get alerts</a></nav>
+</div>
+<p class="status"><span class="eyebrow">Checked hourly · updated 10 Dec 2026, 8:15pm AEST</span></p>
+<h1>Every Australian hack, <em>tracked.</em></h1>
+<p class="sub">A live list of Australian data breaches and cyber attacks: who got hit, what was taken and who's behind it. Only what the organisations themselves have acknowledged.</p>
+<div class="figs" aria-label="Summary">
+<div class="fig"><b id="s-total"></b><span>Incidents since 1 Oct</span></div>
+<div class="fig"><b id="s-conf"></b><span>Confirmed</span></div>
+<div class="fig"><b id="s-tp"></b><span>Via a supplier</span></div>
+<div class="fig"><b id="s-rec"></b><span id="s-recl">Records exposed</span></div>
+</div>
+<a class="latest" id="latest" href="#incidents"></a>
+<div class="hero-end"></div>
+</div></header>
+
+<style>
+.ctl{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+#q{display:block;width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:12px;padding:12px 16px;min-height:48px}
+#q:focus{outline:none;border-color:var(--ink);background:var(--bg)}
+#q::placeholder{color:var(--muted)}
+.strip{display:flex;gap:8px;align-items:center;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.seg{display:flex;flex:none;background:var(--soft);border-radius:999px;padding:3px}
+.seg button,.tog{font:500 14px var(--body);color:var(--muted);background:none;border:0;border-radius:999px;padding:7px 14px;min-height:36px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.tog{flex:none;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);color:var(--ink)}
+.tog[data-k="C"]::before,.tog[data-k="I"]::before,.tog[data-k="P"]::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.tog[data-k="C"]{--c:var(--conf)}.tog[data-k="I"]{--c:var(--inv)}.tog[data-k="P"]{--c:var(--muted)}
+.tog[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+</style>
+<div class="ctl" id="incidents"><div class="wrap">
+<input id="q" type="search" placeholder="Search a company or brand" aria-label="Search">
+<div class="strip" id="strip">
+<div class="seg" role="group" aria-label="Month">
+<button data-m="" aria-pressed="true">All</button><button data-m="12" aria-pressed="false">Dec</button><button data-m="11" aria-pressed="false">Nov</button><button data-m="10" aria-pressed="false">Oct</button>
+</div>
+<button class="tog" data-k="C" aria-pressed="false">Confirmed</button>
+<button class="tog" data-k="I" aria-pressed="false">Investigating</button>
+<button class="tog" data-k="P" aria-pressed="false">Precaution</button>
+<button class="tog" data-k="tp" aria-pressed="false">Via supplier</button>
+<button class="tog" data-k="who" aria-pressed="false">Attacker named</button>
+</div>
+</div></div>
+
+<style>
+.count{font:400 12px var(--mono);color:var(--muted);margin:18px 0 0}
+.mh{display:flex;justify-content:space-between;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:30px 0 0;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.it{border-bottom:1px solid var(--line)}
+.it summary{list-style:none;display:grid;grid-template-columns:1fr auto 16px;gap:0 12px;align-items:center;padding:16px 0;cursor:pointer}
+.it summary::-webkit-details-marker{display:none}
+.o{min-width:0;font-weight:600;font-size:17px;line-height:1.25;letter-spacing:-.02em;overflow-wrap:anywhere}
+.o small{display:block;font:400 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:5px}
+.grp{display:block;font-style:normal;font-weight:400;font-size:13px;letter-spacing:0;color:var(--muted);margin-top:8px;line-height:1.4;grid-column:1/-1;max-width:60ch}
+.grp.warn{color:var(--ink);background:var(--soft);border-radius:10px;padding:10px 12px;margin:12px 0 0;max-width:none}.grp.warn b{font-weight:600}
+.st{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 var(--body);padding:6px 10px 6px 9px;border-radius:999px;white-space:nowrap;color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.ch{width:8px;height:8px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);transition:transform .15s;justify-self:center;margin-top:-4px}
+.it[open] .ch,.more details[open] .ch{transform:rotate(-135deg);margin-top:4px}
+.body{margin:0 0 20px;padding:16px 18px;background:var(--soft);border-radius:14px}
+.body p{margin:0 0 14px;max-width:62ch}
+.body dl{margin:0 0 14px;display:grid;grid-template-columns:86px 1fr;gap:8px 10px;font-size:15px}
+.body dt{font:400 11px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.body dd{margin:0;overflow-wrap:anywhere}
+.src{font-size:13px;color:var(--muted);margin:0!important}
+.hibp{font-size:14px;margin:14px 0 0!important;padding-top:14px;border-top:1px solid var(--line)}.hibp a{font-weight:600}.hibp+.hibp{margin-top:10px!important;padding-top:10px}
+.empty{padding:34px 0;color:var(--muted)}
+</style>
+<div class="wrap"><p class="count" id="count" aria-live="polite"></p><main id="list"></main></div>
+
+<style>
+.help{margin:52px 0 0}.help h2{font-size:clamp(26px,6vw,34px);font-weight:600;letter-spacing:-.04em;line-height:1.05;margin:0 0 18px}.help ol{list-style:none;counter-reset:s;margin:0;padding:0;border-top:1px solid var(--ink)}.help li{counter-increment:s;position:relative;padding:16px 0 16px 44px;border-bottom:1px solid var(--line);color:var(--muted);max-width:none}.help li::before{content:counter(s);position:absolute;left:0;top:16px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font:500 13px/28px var(--mono);text-align:center}.help li b{display:block;color:var(--ink);font-weight:600;letter-spacing:-.01em}
+.todo{margin:0 0 14px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}.todo b{display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}.todo ul{margin:0;padding-left:18px;font-size:15px}.todo li{margin-bottom:6px}.todo li:last-child{margin:0}
+.big{list-style:none;margin:0 0 12px;padding:0}.big li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);margin:0!important;max-width:none!important}.big b{color:var(--ink);font-weight:500}.big span{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.cta{margin:32px 0 0;padding:26px 22px;border-radius:20px;background:var(--h-bg);color:var(--h-ink);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.cta.check{background:var(--soft);color:var(--ink)}.cta.check span{color:var(--muted)}.cta.check a{background:var(--ink);color:var(--bg)}.cta+.cta{margin-top:12px}.cta div{flex:1 1 280px}
+.cta b{display:block;font-size:22px;font-weight:600;letter-spacing:-.03em}
+.cta span{display:block;color:var(--h-muted);font-size:15px;margin-top:2px}
+.cta a{flex:none;text-decoration:none;font-weight:500;font-size:15px;background:var(--h-ink);color:var(--h-bg);padding:11px 18px;border-radius:999px}
+.more{margin-top:40px;border-top:1px solid var(--ink)}
+.more details{border-bottom:1px solid var(--line)}
+.more summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-weight:600;letter-spacing:-.01em;cursor:pointer}
+.more summary::-webkit-details-marker{display:none}
+.more .in{padding-bottom:16px;font-size:15px;color:var(--muted)}
+.more .in p,.more .in li{max-width:64ch}
+.more .in ul{padding-left:18px;margin:0}
+.more .in li{margin-bottom:10px}
+.more .in b{color:var(--ink);font-weight:600}
+footer{display:flex;justify-content:space-between;align-items:center;padding:28px 0 54px;font:400 12px var(--mono);color:var(--muted)}
+footer .logo{font-family:var(--body);font-size:16px;color:var(--ink)}
+footer .logo svg{width:20px;height:20px}
+footer .logo span span{color:var(--muted)}
+</style>
+<div class="wrap">
+<section class="help" id="help">
+<h2>If your details were taken</h2>
+<ol>
+<li><b>Treat unexpected messages as suspect.</b> Scammers use stolen details to sound real. Don't click links in emails or texts. Go to the company's site or app yourself.</li>
+<li><b>Change that password.</b> Change it anywhere else you used the same one, and turn on two-step login.</li>
+<li><b>Card or bank details involved?</b> Call your bank on the number on your card.</li>
+<li><b>Passport, licence or Medicare number involved?</b> Call <a href="https://www.idcare.org/">IDCARE</a> on 1800 595 160. It's a free national support service.</li>
+<li><b>Report it.</b> Report scams to <a href="https://www.scamwatch.gov.au/">Scamwatch</a> and cybercrime to <a href="https://www.cyber.gov.au/">ReportCyber</a>.</li>
+</ol>
+</section>
+<section class="cta check"><div><b>Was your data stolen?</b><span>Have I Been Pwned is a free service that tells you whether your email or phone number appears in a known breach. Recent hacks only show up there once the stolen data has surfaced, so a clear result today is not a guarantee.</span></div><a href="https://haveibeenpwned.com/">Check on Have I Been Pwned</a></section>
+<section class="cta"><div><b>Know when the next one lands.</b><span>Subscribe to the feed and get every new incident as it's added.</span></div><a href="feed.xml">Get alerts by RSS</a></section>
+<section class="more" id="more">
+<details><summary>Biggest breaches by size<span class="ch"></span></summary><div class="in"><ol class="big" id="biggest"></ol><p id="bignote"></p></div></details>
+<details><summary>Software being exploited this week<span class="ch"></span></summary><div class="in">
+<p>Confirmed as under attack. No organisation listed above has said any of these was how it was breached.</p>
+<ul>
+<li><b>Microsoft IIS and ASP.NET (NemesIIS, CVE-2026-142748).</b> Unauthenticated remote code execution, patched 8 Dec. Mass exploitation and attempted ransomware reported. <a href="https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/">BleepingComputer</a>, <a href="https://fieldeffect.com/blog/mass-exploitation-nemesiis-cve-2026-142748">Field Effect</a></li>
+<li><b>Microsoft Exchange Server, Outlook on the web (CVE-2026-145693).</b> Cross-site scripting that lets a malicious email hijack a session. Added to CISA's exploited list 7 Dec. <a href="https://www.networksasia.net/cybersecurity/exchange-server-owa-scripting-flaw/">Networks Asia</a></li>
+<li><b>F5 BIG-IP APM (CVE-2026-145717).</b> Unauthenticated code execution when a VDI profile is configured. F5 confirmed exploitation 9 Dec. <a href="https://pasqualepillitteri.it/en/news/41222/f5-big-ip-apm-cve-2026-145717-exploited">Report</a></li>
+</ul></div></details>
+<details><summary>How to read this list<span class="ch"></span></summary><div class="in">
+<p><b>Confirmed</b> means the organisation itself has acknowledged the incident. <b>Investigating</b> means it has acknowledged something but not what. <b>Precaution</b> means the organisation took a site or system offline itself as a preventative step and has reported no breach; these are not counted as incidents. Organisations that have only been named by a criminal group, with nothing confirmed, are not listed. Where a company owns several brands, each entry shows the owner, which brands were hit and which sister brands were not. The Have I Been Pwned links go to an independent service that HackTrack does not run. A named attacker is whoever was named in reporting or is claiming responsibility, which is not proof they did it. Site tech is shown only when the incident involved a public website and the technology has been publicly identified.</p>
+</div></details>
+<details><summary>Sources<span class="ch"></span></summary><div class="in">
+<p>Compiled from <a href="https://ironsights.com.au/australian-data-breach-tracker/2026">Iron Sights' Australian data breach tracker</a>, <a href="https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302">ABC News</a>, <a href="https://www.nacionale.com/en/articles/which-australian-companies-have-been-hacked-list-bunnings-woolworths-australia-post">Nacionale</a>, <a href="https://playciso.com/blog/australian-data-breaches-2026-whats-confirmed">PlayCISO</a>, <a href="https://www.smartcompany.com.au/information-technology/biggest-australian-business-data-breaches-of-2026/">SmartCompany</a> and <a href="https://www.cyberdaily.au/security/14540-exclusive-woolworths-customer-data-already-for-sale-on-a-russian-hacking-forum-10m-aussies-allegedly-impacted">Cyber Daily</a>. Each entry links the page its details came from and names the outlets that page cites. The list is re-checked every hour and shows only what has been published, so an incident appears after it is reported, not when it happens.</p>
+</div></details>
+</section>
+<footer><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H8a5 5 0 0 0-5 5v8a5 5 0 0 0 5 5h8a5 5 0 0 0 5-5v-5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="19" cy="5" r="2.7" fill="#ff4a3d"/></svg><span>Hack<span>Track</span></span></span><a href="https://cisoadvisory.com.au/">CISO Advisory</a></footer>
+</div>
+
+<script>
+var S={iron:["Iron Sights tracker","https://ironsights.com.au/australian-data-breach-tracker/2026"],abc:["ABC News","https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302"],nac:["Nacionale","https://www.nacionale.com/en/articles/which-australian-companies-have-been-hacked-list-bunnings-woolworths-australia-post"],play:["PlayCISO","https://playciso.com/blog/australian-data-breaches-2026-whats-confirmed"],smart:["SmartCompany","https://www.smartcompany.com.au/information-technology/biggest-australian-business-data-breaches-of-2026/"],cd:["Cyber Daily","https://www.cyberdaily.au/security/14540-exclusive-woolworths-customer-data-already-for-sale-on-a-russian-hacking-forum-10m-aussies-allegedly-impacted"]};
+// [date, organisation, status C/I/P (P = offline as a precaution, no breach reported), sector, how, who, site tech (public website with publicly known technology only, else ""), affected, viaSupplier, source, outlets cited, date label override]
+var D=[
+["2026-12-10", "Bunnings (Wesfarmers)", "C", "Retail", "An unauthorised third party accessed customer and supplier records: names, emails and some phone numbers.", "", "", "At least 70,000 records", 0, "nac", "ABC, Ticker News"],
+["2026-12-10", "Queensland Department of Justice", "I", "Government", "Early indications are that a malicious actor obtained information. Some public school websites were taken offline as a precaution.", "", "", "", 0, "nac", "ABC"],
+["2026-12-10", "The Abnormal Beauty Company (The Ordinary)", "C", "Retail", "A third-party cloud service was breached on 24 Nov, exposing names, emails, order details and IP addresses. The company says its own systems were not affected.", "", "Bazaarvoice ratings and reviews widget", "", 1, "abc", "ABC", "Reported 10 Dec"],
+["2026-12-10", "Chemist Warehouse", "P", "Retail", "Took its Australian website offline for proactive security maintenance after the run of attacks on other retailers. The company says the work is purely preventative and no breach has been reported.", "", "", "No breach reported", 0, "abc", "ABC"],
+["2026-12-09", "NAB", "C", "Finance", "A distributed denial-of-service attack took internet banking and the app offline. This disrupts service and no data theft has been reported.", "", "", "Service outage", 0, "nac", "ABC"],
+["2026-12-09", "McPherson's (Manicare, Swisspers, Dr LeWinn's)", "C", "Retail", "An attack stopped the company fulfilling customer orders. It says the incident is contained and no data theft has been reported.", "", "", "", 0, "nac", "ABC"],
+["2026-12-09", "4WD Supacentre", "C", "Retail", "Payment card details, names and addresses may have been captured during checkout between 30 Nov and 9 Dec. The site was taken down and replaced.", "", "", "", 0, "abc", "ABC, company notice"],
+["2026-12-09", "Boost Juice (Retail Zoo)", "C", "Retail", "A loyalty program provider was attacked, exposing names, birth dates, mobile numbers and emails. No financial data or passwords.", "", "", "About 15,000", 1, "nac", "ABC", "Reported this week"],
+["2026-12-09", "Crown Resorts", "C", "Hospitality", "A breach through a provider affected Crown Rewards guests.", "", "", "About 10,000 guests", 1, "nac", "ABC", "Reported this week"],
+["2026-12-08", "Australia Post", "C", "Transport", "An attacker reached two pre-production test environments, one holding customer data and one used for payroll. Identified 4 Dec.", "", "", "About 5 million customers and 335,000 current and former staff", 0, "nac", "iTnews, ABC, Australia Post"],
+["2026-12-08", "Megaport (Latitude.sh)", "C", "Technology", "Unauthorised access to cloud servers at its Latitude.sh unit. Virtual machines were suspended, customers were told to rotate passwords and keys, and ASX trading was halted. Cause not disclosed.", "", "", "", 0, "iron", "Reuters, Megaport ASX announcements"],
+["2026-12-08", "Estia Health", "C", "Aged care", "An external party gained unauthorised access to its systems, and a group claims online to hold about 15,000 files.", "2027 Dataleaks (claimed)", "", "", 0, "iron", "Cyber Daily, The Nightly, Estia statement"],
+["2026-12-07", "4Cyte Pathology", "I", "Health", "Listed on a leak site with a claim of staff and lab data. The company has acknowledged a breach.", "2027 Dataleaks (claimed)", "", "", 0, "iron", "Cyber Daily, 4Cyte statement"],
+["2026-12-07", "TFE Hotels (Adina)", "C", "Hospitality", "A hack through a third-party platform may have exposed guest names, contact details, stay dates and booking references.", "", "", "", 1, "nac", "ABC"],
+["2026-12-05", "PetSure", "C", "Finance", "Cloud storage behind the customer portal, which holds vet documents for claims, was accessed. Mostly names and contact details.", "", "", "A limited number of customers", 0, "play", "PetSure statement, ABC"],
+["2026-12-04", "Woolworths Group (Everyday Rewards)", "C", "Retail", "Criminals accessed the group customer database on 3 to 4 Dec. A second incident on 8 Dec led Woolworths to shut online shopping for its supermarkets, BIG W and Milkrun. How they got in has not been disclosed.", "Not confirmed by Woolworths. A forum seller called KrimCo is advertising the data and claims the breach.", "", "About 14 million records. The seller claims 10.3 million with both email and phone.", 0, "cd", "Woolworths ASX statements, ABC, iTnews, Cyber Daily"],
+["2026-12-04", "Village Roadshow Theme Parks", "C", "Leisure", "A third-party ticketing platform was compromised from about 22 Nov, exposing names, emails and phones tied to online ticket orders.", "", "accesso online ticketing", "", 1, "iron", "Australasian Leisure Management, customer notice"],
+["2026-12-04", "SEA LIFE Melbourne Aquarium", "C", "Leisure", "A third-party booking provider was breached. The operator became aware on 14 Nov.", "", "", "", 1, "iron", "news.com.au, operator email"],
+["2026-12-04", "Regis Healthcare", "C", "Aged care", "Unauthorised access on 1 Dec affected limited employee, resident and visitor data. No clinical impact found.", "2027 Dataleaks (claimed)", "", "", 0, "iron", "Regis ASX announcement"],
+["2026-12-03", "Monash IVF Group", "C", "Health", "Social engineering combined with a website vulnerability. Patient data was copied on 1 to 2 Dec, possibly including treatment records and Medicare numbers.", "2027 Dataleaks is threatening to publish patient data unless paid by 13 Dec", "", "Not disclosed. The group claims more than 18,000 patients.", 0, "iron", "iTnews, Monash IVF ASX announcement, ABC"],
+["2026-12-03", "Dan Murphy's (My Dan's)", "C", "Retail", "Unauthorised access to member data: names, emails, phones and dates of birth. No payment details or passwords.", "", "", "Under 0.5% of members, reportedly fewer than 20,000", 0, "play", "Cyber Daily, ABC, customer notice"],
+["2026-12-03", "Cabrini Health", "C", "Health", "Unauthorised access to one administrative staff account. Mainly business and admin data, with limited patient information.", "2027 Dataleaks (claimed)", "", "", 0, "iron", "Cabrini statements, ABC"],
+["2026-12-03", "Albury Wodonga Health", "I", "Health", "Unauthorised access to internal information, noticed 1 Dec. The service says care was not affected.", "2027 Dataleaks (claimed)", "", "", 0, "iron", "AWH statement"],
+["2026-11-30", "Lorna Jane", "I", "Retail", "Customer names, contact details and purchase histories were reportedly accessed through a third-party provider. Reported by media from a customer email; no public company statement found.", "", "", "", 1, "smart", "SmartCompany"],
+["2026-11-27", "Kinatico (Cited platform)", "C", "Technology", "Unauthorised access to a legacy platform, described as activity driven by an external AI agent.", "", "", "", 0, "iron", "Kinatico ASX announcement"],
+["2026-11-26", "Flight Centre Travel Group", "C", "Travel", "Unusual activity in a third-party accommodation booking system used by Travel Associates, Cruiseabout and some independent agents. Mostly names and travel details, with passport details in some cases.", "", "", "About 500,000 names", 1, "smart", "iTnews, Cyber Daily, ASX announcement"],
+["2026-11-20", "Bell Financial Group", "C", "Finance", "Unauthorised access to a limited number of IT systems. Some client data was likely accessed; client assets are safe.", "", "", "", 0, "iron", "iTnews, Bell ASX announcement"],
+["2026-11-18", "Cabcharge", "C", "Transport", "A vulnerability was exploited in a content management system run by a third-party web supplier. Some account applicants and cardholders affected.", "", "", "", 1, "iron", "Cabcharge statement"],
+["2026-11-17", "Optimizely (Australian brand websites)", "C", "Technology", "A supply-chain attack on 16 to 17 Nov. A flaw in the vendor's product was used to inject malicious JavaScript, reported as a card skimmer, into customer websites.", "", "Optimizely Experimentation script", "", 1, "iron", "iTnews, Cyber Daily, Optimizely update"],
+["2026-11-16", "Coles Group", "I", "Retail", "A cyber security incident of undisclosed nature. Coles found no evidence that customer, staff or supplier data was accessed or taken.", "", "", "None confirmed", 0, "play", "Coles ASX announcement, ABC"],
+["2026-11-16", "Woolworths (digital WISH gift cards)", "I", "Retail", "Unauthorised gift card transactions. Cause not confirmed.", "", "", "Dozens of customers", 0, "iron", "ABC"],
+["2026-11-16", "Gratifii", "C", "Technology", "Caught up in an industry-wide incident affecting gift card companies.", "", "", "", 0, "iron", "Gratifii ASX announcement"],
+["2026-11-12", "Bookeasy", "C", "Travel", "Unauthorised activity on a booking platform used for national park and visitor centre bookings.", "", "Bookeasy online booking", "", 1, "iron", "ABC, news.com.au"],
+["2026-11-11", "Victorian Curriculum and Assessment Authority", "C", "Education", "Website defaced during the VCE exam period.", "DaggerElite", "Next.js front end (seen on the live site 10 Dec, a month after the defacement)", "", 0, "iron", "ABC, Cyber Daily, VCAA statement"],
+["2026-11-10", "TCA Accountants & Bookkeepers (Darwin)", "C", "Professional services", "Ransomware and data extortion, with data published.", "Hyflock", "", "", 0, "iron", "Cyber Daily"],
+["2026-11-07", "Who Gives A Crap", "C", "Retail", "A US marketing software provider was breached, exposing names, addresses, emails, phones and total spend. The company disabled its integrations with the provider.", "", "", "", 1, "iron", "ABC, customer notice"],
+["2026-11-05", "Calvary Christian College (Townsville)", "I", "Education", "Ransomware attack claimed by a criminal group.", "Qilin (claimed)", "", "", 0, "iron", "Cyber Daily"],
+["2026-11-04", "NSW Health (Oral Health Fee For Service Scheme)", "C", "Health", "Unauthorised access to an isolated website server, found 29 Oct. Mainly dentists' details, no patient data.", "bytetobreach (claimed)", "", "Police believe about 4 GB", 0, "iron", "ABC, Cyber Daily, SBS"],
+["2026-11-03", "Qantas", "I", "Transport", "A third-party supplier compromise involving a travel booking system.", "", "", "", 1, "iron", "Cyber Daily, Qantas statement"],
+["2026-11-03", "First State Auctions", "C", "Retail", "Customer data was stolen and offered on a hacking forum.", "sexyskin (forum seller)", "", "Over 1 million lines claimed by the seller", 0, "iron", "Cyber Daily, company statement"],
+["2026-10-27", "Epichealth Medical Clinics", "C", "Health", "Ransomware with data theft and extortion.", "The Gentlemen", "", "", 0, "iron", "Cyber Daily"],
+["2026-10-27", "RMS Cloud (holiday parks and hotels)", "I", "Technology", "A booking platform was compromised, followed by scam messages sent to guests of the operators that use it.", "", "", "", 1, "iron", "ABC, Cyber Daily"],
+["2026-10-23", "Australian Broadcasting Corporation", "C", "Media", "Zero-click spyware delivered through malicious online ads. A small number of staff devices were wiped.", "Discover-Tech / Candiru, according to Citizen Lab", "", "A small number of staff devices", 0, "iron", "ABC, Citizen Lab"],
+["2026-10-22", "Bathurst RSL", "C", "Hospitality", "Ransomware. Documents including staff passport scans were published.", "Qilin", "", "", 0, "iron", "Cyber Daily, club statement"],
+["2026-10-22", "St Peter's Anglican School", "C", "Education", "Ransomware.", "The Gentlemen", "", "", 0, "iron", "Cyber Daily, school statement"],
+["2026-10-16", "WAGD (online store)", "C", "Retail", "A supply-chain attack on 13 Oct redirected shoppers to lookalike payment pages.", "", "Shopify store with a third-party upsell app", "", 1, "iron", "iTnews"],
+["2026-10-16", "Poole Group", "C", "Professional services", "Ransomware.", "LockBit", "", "", 0, "iron", "Cyber Daily"],
+["2026-10-15", "Canva", "C", "Technology", "A third-party tool was compromised, leading to data theft and extortion.", "Seven Deadly Sins", "", "Millions of Salesforce records claimed", 1, "iron", "Cyber Daily, Canva statement"],
+["2026-10-15", "Hunter Neurology", "I", "Health", "Data theft and extortion, with patient images and lab results claimed.", "n0n (claimed)", "", "", 0, "iron", "Cyber Daily"],
+["2026-10-14", "Mandurah State Emergency Service (WA)", "C", "Government", "Ransomware, with backup files published.", "The Gentlemen", "", "", 0, "iron", "Cyber Daily"],
+["2026-10-13", "All Souls St Gabriels School (Charters Towers)", "C", "Education", "Ransomware.", "The Gentlemen", "", "", 0, "iron", "Cyber Daily, ABC, school statement"],
+["2026-10-12", "Icon Cancer Centre", "C", "Health", "Data was stolen through a supplier's system and offered for sale.", "A forum user called 2019", "", "Over 31,000 documents offered", 1, "iron", "Cyber Daily, Icon Group statement"],
+["2026-10-08", "St Andrew's Hospital (Adelaide)", "C", "Health", "Data theft. Systems were taken offline and a subset of data was affected.", "", "", "", 0, "iron", "ABC"],
+["2026-10-07", "OFX Group", "I", "Finance", "Unauthorised access to some client and other data. No access to client accounts or funds found.", "", "", "", 0, "iron", "OFX ASX statement, Cyber Daily"],
+["2026-10-01", "St James' Anglican School (Alkimos, WA)", "I", "Education", "Ransomware and extortion, with a leak-site post but no data published at the time.", "ThreeAM (claimed)", "", "", 0, "iron", "Cyber Daily"]
+];
+// Corporate groups, keyed by the organisation name used in D: p = parent company, hit = brands or services reported affected, ok = sister brands NOT reported affected. Only from published sources.
+var G={
+"Bunnings (Wesfarmers)":{p:"Wesfarmers",hit:["Bunnings"],ok:["Kmart","Target","Officeworks","Priceline Pharmacy"]},
+"Woolworths Group (Everyday Rewards)":{p:"Woolworths Group",hit:["Woolworths","BIG W","Milkrun","Everyday Rewards"],ok:[]},
+"Woolworths (digital WISH gift cards)":{p:"Woolworths Group",hit:["WISH gift cards"],ok:[]},
+"Dan Murphy's (My Dan's)":{p:"Endeavour Group",hit:["Dan Murphy's"],ok:[]},
+"Boost Juice (Retail Zoo)":{p:"Retail Zoo",hit:["Boost Juice"],ok:[]},
+"Flight Centre Travel Group":{p:"",hit:["Travel Associates","Cruiseabout","some independent travel agents"],ok:[]},
+"McPherson's (Manicare, Swisspers, Dr LeWinn's)":{p:"",hit:["Manicare","Swisspers","Dr LeWinn's","Lady Jayne"],ok:[]},
+"TFE Hotels (Adina)":{p:"",hit:["Adina"],ok:[]},
+"Megaport (Latitude.sh)":{p:"Megaport",hit:["Latitude.sh"],ok:[]},
+"Crown Resorts":{p:"",hit:["Crown Rewards"],ok:[]}
+};
+function al(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1]}
+function gline(g){if(!g)return"";if(g.ok.length)return"Owned by "+g.p+", which also owns "+al(g.ok)+". Only "+al(g.hit)+" was hit.";if(g.hit.length>1)return"Affects "+al(g.hit)+(g.p?", all part of "+g.p:"")+".";return g.p?"Owned by "+g.p+".":(g.hit.length?"Affects "+g.hit[0]+".":"")}
+function gnote(g,x,q){if(!g||!q||(x[1]+" "+g.hit.join(" ")).toLowerCase().indexOf(q)>-1)return"";var m=g.ok.filter(function(b){return b.toLowerCase().indexOf(q)>-1});return m.length?"<b>"+e(al(m))+"</b> "+(m.length>1?"have":"has")+" not reported a hack. "+(m.length>1?"They share":"It shares")+" an owner, "+e(g.p)+", with "+e(al(g.hit))+", which was hit.":""}
+// Records exposed, company-stated figures only (no seller or criminal claims). Keyed by organisation name in D.
+var N={"Woolworths Group (Everyday Rewards)":14000000,"Australia Post":5335000,"Flight Centre Travel Group":500000,"Bunnings (Wesfarmers)":70000,"Boost Juice (Retail Zoo)":15000,"Crown Resorts":10000};
+// What was taken (t) and what the organisation says was not taken (n), from published statements only. Keyed by organisation name in D.
+var T={
+"Bunnings (Wesfarmers)":{t:["Names","Email addresses","Some phone numbers"],n:["Payment card details","Dates of birth","Purchase history","Passwords"]},
+"The Abnormal Beauty Company (The Ordinary)":{t:["Names","Email addresses","Order details","City and state","IP addresses"],n:["Passwords","Payment details"]},
+"4WD Supacentre":{t:["Names","Home addresses","Email addresses","Phone numbers","Payment card details"],n:[]},
+"Boost Juice (Retail Zoo)":{t:["Names","Dates of birth","Gender","Phone numbers","Email addresses","Postcodes"],n:["Financial details","Passwords"]},
+"Australia Post":{t:["Names","Home addresses","Email addresses","Staff dates of birth, salary and super fund details"],n:["Bank details","Payment card details","Tax file numbers","Identity documents"]},
+"TFE Hotels (Adina)":{t:["Names","Contact details","Stay dates","Booking references"],n:["Bank details"]},
+"PetSure":{t:["Names","Contact details","Vet documents"],n:[]},
+"Woolworths Group (Everyday Rewards)":{t:["Names","Dates of birth","Home addresses","Email addresses","Phone numbers","Everyday Rewards card numbers"],n:["Payment card details","Bank details","Passwords"]},
+"Village Roadshow Theme Parks":{t:["Names","Email addresses","Phone numbers"],n:["Payment details"]},
+"Regis Healthcare":{t:["Limited employee, resident and visitor data"],n:["Clinical records","Identity documents","Financial details"]},
+"Monash IVF Group":{t:["Health and treatment information","Names","Contact details","Dates of birth","Medicare numbers","Bank or card details for 53 people"],n:[]},
+"Dan Murphy's (My Dan's)":{t:["Names","Email addresses","Phone numbers","Dates of birth"],n:["Payment details","Passwords"]},
+"Cabrini Health":{t:["Business and administration data","Limited patient information"],n:[]},
+"Lorna Jane":{t:["Names","Contact details","Purchase history"],n:["Bank details"]},
+"Flight Centre Travel Group":{t:["Names","Travel details","Passport details for some customers","Email addresses","Phone numbers","Dates of birth","Health and mobility information"],n:["Payment card details"]},
+"Cabcharge":{t:[],n:["Payment information"]},
+"Who Gives A Crap":{t:["Names","Home addresses","Email addresses","Phone numbers","Total spend"],n:[]},
+"NSW Health (Oral Health Fee For Service Scheme)":{t:["Dentists' details"],n:["Patient data"]},
+"OFX Group":{t:["Some client data"],n:["Client accounts and funds"]},
+"Bathurst RSL":{t:["Staff passport scans"],n:[]},
+"Coles Group":{t:[],n:["No evidence any data was taken"]},
+"NAB":{t:[],n:["No data theft reported; this was an outage"]},
+"McPherson's (Manicare, Swisspers, Dr LeWinn's)":{t:[],n:["No data theft reported"]}
+};
+// Official notices from the organisations themselves, keyed by organisation name in D: [label, URL]. Only URLs that were actually fetched.
+var O={"Woolworths Group (Everyday Rewards)":["Woolworths Group's cyber incident page","https://woolworthsgroup.com.au/au/en/cyber-incident.html"],"Bunnings (Wesfarmers)":["Wesfarmers' ASX announcements","https://www.wesfarmers.com.au/investor-centre/company-performance-news/asx-announcements"]};
+function off(x){var o=O[x[1]];return o?'<p class="hibp">Official updates: <a href="'+o[1]+'">'+e(o[0])+"</a></p>":""}
+function pg(x){return typeof P2!=="undefined"&&P2[x[1]]?'<p class="hibp"><a href="/'+P2[x[1]]+'/">Full page for this incident</a></p>':""}
+function ts(x){var k=T[x[1]];return k?k.t.join(" "):""}
+function tk(x){var k=T[x[1]];if(!k)return"";return(k.t.length?"<dt>Taken</dt><dd>"+e(k.t.join(", "))+"</dd>":"")+(k.n.length?"<dt>Not taken</dt><dd>"+e(k.n.join(", "))+"</dd>":"")}
+function tips(x){var k=T[x[1]];if(!k||!k.t.length)return"";var s=k.t.join(" ").toLowerCase(),o=[];
+ if(/email|phone|contact|names/.test(s))o.push("Expect scam emails, texts and calls pretending to be this company. Don't click links. Go to the official site or app yourself.");
+ if(/card|bank/.test(s))o.push("Call your bank on the number on your card and watch your statements.");
+ if(/passport|medicare|identity|licen/.test(s))o.push("Call IDCARE on 1800 595 160 (free) about protecting or replacing the document.");
+ if(/health|patient|clinical/.test(s))o.push("Be wary of anyone who contacts you about your treatment or records.");
+ return o.length?'<div class="todo"><b>If this is you</b><ul><li>'+o.join("</li><li>")+"</li></ul></div>":""}
+function big(v){return v>=1e6?(Math.floor(v/1e5)/10)+"M":v>=1e3?Math.round(v/1e3)+"K":String(v)}
+function gs(x){var g=G[x[1]];return g?[g.p].concat(g.hit,g.ok).join(" "):""}
+var L={C:"Confirmed",I:"Investigating",P:"Precaution"},M=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var f={m:"",C:false,I:false,P:false,tp:false,who:false},$=function(i){return document.getElementById(i)};
+function e(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function dm(d){var p=d.split("-");return +p[2]+" "+M[p[1]-1].substr(0,3)}
+function draw(){
+ var q=$("q").value.trim().toLowerCase(),any=f.C||f.I||f.P;
+ var r=D.filter(function(x){return(!f.m||x[0].substr(5,2)===f.m)&&(!any||f[x[2]])&&(!f.tp||x[8])&&(!f.who||x[5])&&(!q||(x[1]+" "+x[3]+" "+x[4]+" "+x[5]+" "+x[6]+" "+gs(x)+" "+ts(x)).toLowerCase().indexOf(q)>-1)});
+ var np=n(function(x){return x[2]==="P"});$("count").textContent=r.length===D.length?(D.length-np)+" incidents"+(np?" and "+np+" precautionary shutdown"+(np>1?"s":""):"")+", newest first. Tap one for details.":r.length+" of "+D.length+" entries";
+ var out="",cur="";
+ r.forEach(function(x){var p=x[0].split("-"),s=S[x[9]],g=G[x[1]],gl=gline(g),gn=gnote(g,x,q);
+  if(p[1]!==cur){cur=p[1];out+='<h2 class="mh"><span>'+M[p[1]-1]+" "+p[0]+"</span><span>"+r.filter(function(y){return y[0].substr(5,2)===p[1]}).length+"</span></h2>"}
+  out+='<details class="it"><summary><span class="o">'+e(x[1])+"<small>"+dm(x[0])+" · "+e(x[3])+(x[8]?" · via supplier":"")+'</small></span><span class="st '+x[2]+'">'+L[x[2]]+'</span><span class="ch"></span>'+(gn?'<em class="grp warn">'+gn+"</em>":"")+(gl?'<em class="grp">'+e(gl)+"</em>":"")+'</summary><div class="body"><p>'+e(x[4])+"</p><dl>"+(x[2]==="P"?"":"<dt>By whom</dt><dd>"+e(x[5]||"Not identified")+"</dd>")+"<dt>Affected</dt><dd>"+e(x[7]||"Not disclosed")+"</dd>"+tk(x)+(g&&g.p?"<dt>Owned by</dt><dd>"+e(g.p)+"</dd>":"")+(g&&g.hit.length?"<dt>Hit</dt><dd>"+e(al(g.hit))+"</dd>":"")+(g&&g.ok.length?"<dt>Not hit</dt><dd>"+e(al(g.ok))+". Same owner, but no hack reported.</dd>":"")+(x[6]?"<dt>Site tech</dt><dd>"+e(x[6])+"</dd>":"")+(x[11]?"<dt>Timing</dt><dd>"+e(x[11])+"</dd>":"")+'</dl>'+tips(x)+'<p class="src">Source: <a href="'+s[1]+'">'+s[0]+"</a>, citing "+e(x[10])+"</p>"+off(x)+pg(x)+(x[2]==="P"?"":'<p class="hibp">Worried your details were taken? <a href="https://haveibeenpwned.com/">Check your email on Have I Been Pwned</a></p>')+"</div></details>"});
+ $("list").innerHTML=out||'<p class="empty">Nothing matches. Clear a filter or change the search.</p>';
+}
+function n(fn){return D.filter(fn).length}
+$("s-total").textContent=n(function(x){return x[2]!=="P"});
+$("s-conf").textContent=n(function(x){return x[2]==="C"});
+$("s-tp").textContent=n(function(x){return x[8]});
+var nk=Object.keys(N).filter(function(k){return D.some(function(x){return x[1]===k})}),nsum=nk.reduce(function(a,k){return a+N[k]},0);
+$("s-rec").textContent=big(nsum)+"+";$("s-recl").textContent="Records exposed. Only "+nk.length+" of "+n(function(x){return x[2]!=="P"})+" companies have said how many";
+$("biggest").innerHTML=nk.sort(function(a,b){return N[b]-N[a]}).map(function(k){return"<li><b>"+e(k)+"</b><span>"+N[k].toLocaleString("en-AU")+"</span></li>"}).join("");
+$("bignote").textContent="Only "+nk.length+" of "+n(function(x){return x[2]!=="P"})+" incidents have published a number, so the real total is higher. Records are not people: one person can be in several breaches. Figures are the organisations' own, not sellers' or criminals' claims.";
+(function(x){$("latest").className="latest "+x[2];$("latest").innerHTML='<span class="k"><span>Latest · '+dm(x[0])+"</span><i>"+L[x[2]]+"</i></span><b>"+e(x[1])+"</b><p>"+e(x[4])+"</p>"})(D.filter(function(x){return x[2]!=="P"})[0]);
+$("strip").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;
+ if("m" in b.dataset){f.m=b.dataset.m;[].forEach.call(document.querySelectorAll(".seg button"),function(c){c.setAttribute("aria-pressed",c===b)})}
+ else{var k=b.dataset.k;f[k]=!f[k];b.setAttribute("aria-pressed",f[k])}
+ draw()});
+$("q").addEventListener("input",draw);
+draw();
+</script>
+</body>
+</html>
